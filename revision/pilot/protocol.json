@@ -1,0 +1,32 @@
+{
+  "experiment": "rdsu05-revision-v1",
+  "repository": "https://git.altlinux.org/gears/c/coreutils.git",
+  "observed_head": "f9b160571b07ed363dd8806bdd512c69129cc98a",
+  "history_tip": "f9b160571b07ed363dd8806bdd512c69129cc98a",
+  "history_last_entry": "e753c6db674a09d6dad21b44207f7356faea4472",
+  "history_limit": 10000,
+  "history_list_sha256": "fab235b29abf3576af736c8e2dda1a1af317ad48d299541886d419b2d21c7422",
+  "git": "git version 2.50.1",
+  "python": "3.12.7",
+  "seed": 42,
+  "max_file_bytes_each": 250000,
+  "edit_scale_min": 2,
+  "edit_scale_max": 600,
+  "repeat_fragment_lines": 3,
+  "repeat_radius": 6,
+  "primary_criterion": "repeat_score_raw",
+  "rename_similarity_percent": 50,
+  "edit_ratio_limit": 1.5,
+  "old_bytes_ratio_limit": 2,
+  "edit_region_gap_limit": 1,
+  "matching": "initial candidate degree, shuffled order, greedy minimum distance, unique global IDs",
+  "invocation": [
+    "scripts/pilot.py",
+    "--repo",
+    "../coreutils",
+    "--out",
+    "pilot"
+  ],
+  "script_sha256": "691e0990a7c321f99d76dbc72919274c6c247c725b56bead694d33df0c6a1444",
+  "repetition_module_sha256": "32b26312c447904376ac3ccedc35e4159be5beda340cf3637881ef9b9c8aa8af"
+}

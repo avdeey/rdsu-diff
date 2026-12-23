@@ -1,0 +1,199 @@
+/* setuidgid - run a command with the UID and GID of a specified user
+   Copyright (C) 2003-2007 Free Software Foundation, Inc.
+
+   This program is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
+
+/* Written by Jim Meyering  */
+
+#include <config.h>
+#include <getopt.h>
+#include <stdio.h>
+#include <sys/types.h>
+#include <pwd.h>
+#include <grp.h>
+
+#include "system.h"
+
+#include "error.h"
+#include "long-options.h"
+#include "getugroups.h"
+#include "quote.h"
+
+#define PROGRAM_NAME "setuidgid"
+
+/* I wrote this program from scratch, based on the description of
+   D.J. Bernstein's program: http://cr.yp.to/daemontools/setuidgid.html.  */
+#define AUTHORS "Jim Meyering"
+
+#define SETUIDGID_FAILURE 111
+
+char *program_name;
+
+void
+usage (int status)
+{
+  if (status != EXIT_SUCCESS)
+    fprintf (stderr, _("Try `%s --help' for more information.\n"),
+	     program_name);
+  else
+    {
+      printf (_("\
+Usage: %s USERNAME COMMAND [ARGUMENT]...\n\
+  or:  %s OPTION\n\
+"),
+	      program_name, program_name);
+
+      fputs (_("\
+Drop any supplemental groups, assume the user-ID and group-ID of\n\
+the specified USERNAME, and run COMMAND with any specified ARGUMENTs.\n\
+Exit with status 111 if unable to assume the required user and group ID.\n\
+Otherwise, exit with the exit status of COMMAND.\n\
+This program is useful only when run by root (user ID zero).\n\
+\n\
+"), stdout);
+      fputs (HELP_OPTION_DESCRIPTION, stdout);
+      fputs (VERSION_OPTION_DESCRIPTION, stdout);
+      emit_bug_reporting_address ();
+    }
+  exit (status);
+}
+
+int
+main (int argc, char **argv)
+{
+  uid_t uid;
+  GETGROUPS_T gids[NGROUPS];
+  size_t gids_count = 0;
+
+  initialize_main (&argc, &argv);
+  program_name = argv[0];
+  setlocale (LC_ALL, "");
+  bindtextdomain (PACKAGE, LOCALEDIR);
+  textdomain (PACKAGE);
+
+  initialize_exit_failure (SETUIDGID_FAILURE);
+  atexit (close_stdout);
+
+  parse_long_options (argc, argv, PROGRAM_NAME, PACKAGE_NAME, VERSION,
+		      usage, AUTHORS, (char const *) NULL);
+  {
+    int c;
+    while ((c = getopt_long (argc, argv, "+g:", NULL, NULL)) != -1)
+      {
+        switch (c)
+          {
+            case 'g':
+              {
+                char *ptr = optarg;
+                while (*ptr != '\0')
+                  {
+                    if (gids_count == NGROUPS)
+                      {
+                        error (0, 0, _("invalid argument %s"), quote (optarg));
+                        usage (SETUIDGID_FAILURE);
+                      }
+
+                    /* FIXME: Integer overflow */
+                    gids[gids_count++] = strtoul (ptr, &ptr, 10);
+                  
+                    if (*ptr != '\0' && *ptr++ != ',')
+                      {
+                        error (0, 0, _("invalid argument %s"), quote (optarg));
+                        usage (SETUIDGID_FAILURE);
+                      }
+                  }
+                break;
+              }
+            
+            default:
+              usage (SETUIDGID_FAILURE);
+          }
+      }
+  }
+
+  if (argc <= optind + 1)
+    {
+      if (argc < optind + 1)
+	error (0, 0, _("missing operand"));
+      else
+	error (0, 0, _("missing operand after %s"), quote (argv[optind]));
+      usage (SETUIDGID_FAILURE);
+    }
+
+  {
+    const struct passwd *pwd;
+    char *ptr;
+
+    /* FIXME: Integer overflow */
+    uid = strtoul (argv[optind], &ptr, 10);
+    if (*ptr != '\0')
+      {
+        pwd = getpwnam (argv[optind]);
+        if (pwd == NULL)
+          {
+            error (SETUIDGID_FAILURE, errno,
+                   _("unknown user-ID: %s"), quote (argv[optind]));
+            usage (SETUIDGID_FAILURE);
+          }
+        uid = pwd->pw_uid;
+      }
+    else if (gids_count == 0)
+      {
+        pwd = getpwuid (uid);
+        /* FIXME: Error message */
+        if (pwd == NULL)
+          {
+            error (SETUIDGID_FAILURE, errno,
+                   _("to use user-ID %s you need to use -g too"),
+                   quote (argv[optind]));
+            usage (SETUIDGID_FAILURE);
+          }
+      }
+
+#if HAVE_SETGROUPS
+    if (gids_count == 0)
+      {
+        const int tmp = getugroups (NGROUPS, gids, pwd->pw_name, pwd->pw_gid);
+        if (tmp <= 0)
+          {
+            gids[0] = pwd->pw_gid;
+            gids_count = 1;
+          }
+      }
+
+    if (setgroups (gids_count, gids))
+      error (SETUIDGID_FAILURE, errno, _("cannot set supplemental group(s)"));
+#else
+    gids[0] = pwd->pw_gid;
+#endif
+  }
+
+  if (setgid (gids[0]))
+    error (SETUIDGID_FAILURE, errno,
+	   _("cannot set group-ID to %lu"), (unsigned long int) gids[0]);
+
+  if (setuid (uid))
+    error (SETUIDGID_FAILURE, errno,
+	   _("cannot set user-ID to %lu"), (unsigned long int) uid);
+
+  {
+    char **cmd = argv + optind + 1;
+    int exit_status;
+    execvp (*cmd, cmd);
+    exit_status = (errno == ENOENT ? EXIT_ENOENT : EXIT_CANNOT_INVOKE);
+
+    error (0, errno, _("cannot run command %s"), quote (*cmd));
+    exit (exit_status);
+  }
+}

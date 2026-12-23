@@ -1,0 +1,15 @@
+diff --git a/before.c b/after.c
+index 2fa097a..7fd7cd3 100644
+--- a/before.c
++++ b/after.c
+@@ -27,9 +27,7 @@
+ #include <limits.h>
+ #include <stdlib.h>
+ 
+-#if HAVE_UNISTD_H
+-# include <unistd.h>
+-#endif
++#include <unistd.h>
+ #ifndef _POSIX2_VERSION
+ # define _POSIX2_VERSION 0
+ #endif

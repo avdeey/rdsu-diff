@@ -1,0 +1,13 @@
+Analyzed 150 pairs in 75 matched blocks
+Delta = Myers - alternative; alpha = 0.05; zeros excluded from ranks.
+Two-sided exact sign distribution with averaged tied ranks; Holm family of four.
+{'group': 'R', 'algorithm': 'patience', 'W': 21.0, 'p': 0.541015625, 'p_holm': 1.0, 'n': 75, 'median': 0, 'total': -4, 'positive': 7, 'zero': 65, 'negative': 3, 'nonzero': 10, 'minimum_two_sided_p': 0.001953125, 'nonzero_values': '-32 -4 -3 1 1 1 1 5 8 18'}
+{'group': 'R', 'algorithm': 'histogram', 'W': 40.0, 'p': 0.727294921875, 'p_holm': 1.0, 'n': 75, 'median': 0, 'total': -3, 'positive': 7, 'zero': 62, 'negative': 6, 'nonzero': 13, 'minimum_two_sided_p': 0.000244140625, 'nonzero_values': '-29 -3 -1 -1 -1 -1 1 1 1 1 5 6 18'}
+{'group': 'U', 'algorithm': 'patience', 'W': 15.5, 'p': 0.78125, 'p_holm': 1.0, 'n': 75, 'median': 0, 'total': -1, 'positive': 5, 'zero': 67, 'negative': 3, 'nonzero': 8, 'minimum_two_sided_p': 0.0078125, 'nonzero_values': '-10 -3 -1 1 1 2 3 6'}
+{'group': 'U', 'algorithm': 'histogram', 'W': 39.0, 'p': 0.41748046875, 'p_holm': 1.0, 'n': 75, 'median': 0, 'total': -3, 'positive': 5, 'zero': 61, 'negative': 9, 'nonzero': 14, 'minimum_two_sided_p': 0.0001220703125, 'nonzero_values': '-6 -6 -5 -4 -3 -2 -2 -1 -1 1 2 3 5 16'}
+
+Matched R-U interaction: exact sign flips of block differences, Holm family of two.
+P-values are conditional on sign exchangeability; this is observational matching.
+{'algorithm': 'patience', 'p': 0.9749755859375, 'p_holm': 1.0, 'n': 75, 'median': 0, 'total': -3, 'positive': 8, 'zero': 61, 'negative': 6, 'nonzero': 14, 'minimum_two_sided_p': 0.0001220703125, 'nonzero_values': '-32 -4 -3 -3 -2 -1 1 1 1 4 5 8 10 12'}
+{'algorithm': 'histogram', 'p': 1.0, 'p_holm': 1.0, 'n': 75, 'median': 0, 'total': 0, 'positive': 13, 'zero': 53, 'negative': 9, 'nonzero': 22, 'minimum_two_sided_p': 4.76837158203125e-07, 'nonzero_values': '-29 -10 -3 -3 -2 -1 -1 -1 -1 1 1 1 1 2 2 3 5 5 5 6 6 13'}
+

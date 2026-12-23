@@ -1,0 +1,18 @@
+/home/user/RDSU_FINAL
+analysis
+coreutils
+final_analysis
+final_article_materials.tar.gz
+find_cases_independent.py
+independent_R
+independent_R_log.txt
+__pycache__
+R
+revision
+U
+https://git.altlinux.org/gears/c/coreutils.git
+f9b160571b07ed363dd8806bdd512c69129cc98a
+false
+## sisyphus...origin/sisyphus
+10000 revision/audit/history_preview.txt
+e753c6db674a09d6dad21b44207f7356faea4472

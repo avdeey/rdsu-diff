@@ -1,0 +1,15 @@
+test_patch_without_final_newlines_and_with_header_like_content (test_measure.MeasurementTests.test_patch_without_final_newlines_and_with_header_like_content) ... ok
+test_truncated_hunk (test_measure.MeasurementTests.test_truncated_hunk) ... ok
+test_wilcoxon_zeros_and_ties (test_measure.MeasurementTests.test_wilcoxon_zeros_and_ties) ... ok
+test_carriage_return_is_retained (test_repetition.RepeatScoreTests.test_carriage_return_is_retained) ... ok
+test_empty_and_whitespace_lines_are_excluded (test_repetition.RepeatScoreTests.test_empty_and_whitespace_lines_are_excluded) ... ok
+test_end_of_file_marker_is_retained_in_raw_key (test_repetition.RepeatScoreTests.test_end_of_file_marker_is_retained_in_raw_key) ... ok
+test_indentation_changes_key_and_not_eligibility (test_repetition.RepeatScoreTests.test_indentation_changes_key_and_not_eligibility) ... ok
+test_insertions_at_file_edges (test_repetition.RepeatScoreTests.test_insertions_at_file_edges) ... ok
+test_overlapping_occurrences_are_insufficient (test_repetition.RepeatScoreTests.test_overlapping_occurrences_are_insufficient) ... ok
+test_repeats_must_intersect_an_extended_edit (test_repetition.RepeatScoreTests.test_repeats_must_intersect_an_extended_edit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.050s
+
+OK

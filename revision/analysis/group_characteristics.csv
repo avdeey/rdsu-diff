@@ -1,0 +1,13 @@
+stage;group;metric;n;minimum;q1;median;q3;maximum
+main;R;edit_scale;75;2;19.0;46.0;100.5;524
+main;R;old_bytes;75;1444;5615.0;11549.0;22143.5;140589
+main;R;new_bytes;75;1320;5741.5;11612.0;22716.5;139269
+main;R;old_lines;75;57;206.0;423.0;840.5;4644
+main;R;new_lines;75;49;199.5;426.0;888.5;4614
+main;R;edit_regions;75;1;3.0;9.0;17.0;46
+main;U;edit_scale;75;2;22.5;57.0;114.0;531
+main;U;old_bytes;75;1342;3940.0;8236.0;21115.5;161900
+main;U;new_bytes;75;1114;3757.0;8343.0;19619.0;164432
+main;U;old_lines;75;34;141.5;289.0;625.0;5310
+main;U;new_lines;75;26;139.5;319.0;578.5;5441
+main;U;edit_regions;75;1;3.0;8.0;17.0;47

@@ -1,0 +1,6 @@
+PRETTY_NAME="ALT Workstation 11.1 (Prometheus)"
+ALT_BRANCH_ID="p11"
+ALT Workstation 11.1 (Prometheus)
+git version 2.50.1
+diff (GNU diffutils) 3.10.0.207.774b
+Linux alt 6.12.41-6.12-alt1 #1 SMP PREEMPT_DYNAMIC Fri Aug  1 16:25:14 UTC 2025 x86_64 GNU/Linux

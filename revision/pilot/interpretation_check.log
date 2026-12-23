@@ -1,0 +1,11 @@
+Matching decisions by raw group: {('U', 'unmatched_after_unique_greedy'): 9180, ('R', 'outside_common_support'): 97, ('U', 'outside_common_support'): 623, ('R', 'unmatched_after_unique_greedy'): 1072, ('U', 'matched'): 79, ('R', 'matched'): 79}
+R unique supported path families: 120
+U unique supported path families: 425
+Total supported path families: 428
+edit_scale R<U, R=U, R>U: 52 6 21 | median R-U: -5 | median absolute difference: 10 | absolute difference quartiles: [3.0, 10.0, 20.0]
+old_bytes R<U, R=U, R>U: 19 0 60 | median R-U: 2318 | median absolute difference: 3600 | absolute difference quartiles: [1676.0, 3600.0, 6659.0]
+edit_regions R<U, R=U, R>U: 22 21 36 | median R-U: 0 | median absolute difference: 1 | absolute difference quartiles: [0.0, 1.0, 1.0]
+Classification changes among matched: 10
+RDSU05V1-0c891f2cf591515cf02acf59 f839bfad730f49d162213fe313b47319bd74b9d3 src/ls.c 1 1 1 matched: False
+RDSU05V1-99b31561c386d531e4df9529 de54e1a8094ea0e60a408de73baa312cf80a5485 src/blake2/b2sum.c 10 10 10 matched: True
+RDSU05V1-0b5ade483708b025bea42079 5f87f1ac1cb2ef44aac4284d8103e7556597a842 src/kill.c 1 1 0 matched: False

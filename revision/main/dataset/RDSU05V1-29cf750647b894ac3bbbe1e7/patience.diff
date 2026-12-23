@@ -1,0 +1,20 @@
+diff --git a/before.h b/after.h
+index a6b2272..ac812d0 100644
+--- a/before.h
++++ b/after.h
+@@ -22,15 +22,6 @@ extern bool convert_entire_line;
+ /* The maximum distance between tab stops.  */
+ extern size_t max_column_width;
+ 
+-/* Null-terminated array of input filenames.  */
+-//extern char **file_list;
+-
+-/* Default for 'file_list' if no files are given on the command line.  */
+-//extern char *stdin_argv[];
+-
+-/* True if we have ever read standard input.  */
+-//extern bool have_read_stdin;
+-
+ /* The desired exit status.  */
+ extern int exit_status;
+ 

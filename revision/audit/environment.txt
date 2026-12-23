@@ -1,0 +1,19 @@
+NAME="ALT Workstation"
+VERSION="11.1"
+ID=altlinux
+VERSION_ID=11.1
+PRETTY_NAME="ALT Workstation 11.1 (Prometheus)"
+ANSI_COLOR="1;33"
+CPE_NAME="cpe:/o:alt:workstation:11.1"
+BUILD_ID="ALT Workstation 11.1"
+ALT_BRANCH_ID="p11"
+HOME_URL="https://basealt.ru/"
+BUG_REPORT_URL="https://bugs.altlinux.org/"
+DOCUMENTATION_URL="https://docs.altlinux.org/"
+SUPPORT_URL="https://support.basealt.ru/"
+LOGO=alt-distro-logo
+ALT Workstation 11.1 (Prometheus)
+git version 2.50.1
+diff (GNU diffutils) 3.10.0.207.774b
+Linux alt 6.12.41-6.12-alt1 #1 SMP PREEMPT_DYNAMIC Fri Aug  1 16:25:14 UTC 2025 x86_64 GNU/Linux
+diffutils-3.10.0.207.774b-alt1.x86_64

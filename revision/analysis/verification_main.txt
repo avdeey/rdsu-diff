@@ -1,0 +1,8 @@
+﻿Pilot and main manifests, seed and complement verified
+Selected commits also observed as parents: 3
+Commits, paths, rename families and version pairs: 150 distinct per check
+Source Git blobs: 300
+Source file SHA-256: 300 verified
+Diff SHA-256, metrics and repeated files: 450 verified
+Wilcoxon probabilities: 4 verified by direct sign enumeration
+Historical ARTICLE-R09 matched: RDSU05V1-B0017 RDSU05V1-99b31561c386d531e4df9529

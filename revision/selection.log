@@ -1,0 +1,16 @@
+Matched duplicate count (commit): 0
+Matched duplicate count (path): 0
+Matched duplicate count (path_family): 0
+Matched duplicate count (before_sha256, after_sha256): 0
+Git blobs shared across observations: 0
+Checked 11130 eligible pairs and 79 matched blocks
+All recorded matching limits verified
+Selected blocks: 75
+Excluded blocks: RDSU05V1-B0024 RDSU05V1-B0050 RDSU05V1-B0051 RDSU05V1-B0064
+Manifest SHA-256: d47da6eb27f5300170c4f742430cc6cc1bc51474f4bb4d05c93dd9e6357f146b
+R edit_scale median 46.0 IQR 19.0 100.5
+R old_bytes median 11549.0 IQR 5615.0 22143.5
+R edit_regions median 9.0 IQR 3.0 17.0
+U edit_scale median 57.0 IQR 22.5 114.0
+U old_bytes median 8236.0 IQR 3940.0 21115.5
+U edit_regions median 8.0 IQR 3.0 17.0

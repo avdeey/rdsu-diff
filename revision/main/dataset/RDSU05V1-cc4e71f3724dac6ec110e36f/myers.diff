@@ -1,0 +1,13 @@
+diff --git a/before.h b/after.h
+index 9fd83c9..c35d6c1 100644
+--- a/before.h
++++ b/after.h
+@@ -31,6 +31,8 @@ struct sha256_ctx
+   uint32_t buffer[32];
+ };
+ 
++enum { SHA224_DIGEST_SIZE = 24 };
++enum { SHA256_DIGEST_SIZE = 32 };
+ 
+ /* Initialize structure containing state of computation. */
+ extern void sha256_init_ctx (struct sha256_ctx *ctx);

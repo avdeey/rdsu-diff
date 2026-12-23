@@ -1,0 +1,44 @@
+{
+  "eligible_groups": {
+    "U": 9882,
+    "R": 1248
+  },
+  "candidate_exclusions": {
+    "deleted_file": 425,
+    "edit_scale_below": 336,
+    "added_file": 231,
+    "edit_scale_above": 29,
+    "file_size": 4,
+    "renamed_file": 30,
+    "duplicate_versions": 2
+  },
+  "matching_decisions": {
+    "unmatched_after_unique_greedy": 10252,
+    "outside_common_support": 720,
+    "matched": 158
+  },
+  "matched_blocks": 79,
+  "preview_requested_per_group": null,
+  "preview_blocks": 79,
+  "score_diff_raw_normalized": 743,
+  "group_diff_raw_normalized": 412,
+  "score_diff_normalized_legacy": 1,
+  "group_diff_normalized_legacy": 1,
+  "duplicates_in_matched": {
+    "commit": 0,
+    "path": 0,
+    "path_family": 0,
+    "version_pair": 0
+  },
+  "extra_records_with_shared_parent": 0,
+  "candidate_commits_also_observed_as_parents": 4,
+  "history_commits": 10000,
+  "excluded_commits": {
+    "merge_commit": 84,
+    "root_commit": 2
+  },
+  "non_c_changes": 33742,
+  "rename_links": 871,
+  "candidates_examined": 12187,
+  "eligible": 11130
+}
